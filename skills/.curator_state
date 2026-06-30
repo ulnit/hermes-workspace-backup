@@ -1,0 +1,9 @@
+{
+  "last_report_path": "/home/sean/.hermes/logs/curator/20260625-095537",
+  "last_run_at": "2026-06-25T09:55:37.827573+00:00",
+  "last_run_duration_seconds": 92.884127,
+  "last_run_summary": "auto: no changes; llm: ## Consolidation Analysis — Complete\n\nI've loaded all 5 agent-created skills and their supporting files. Here's the full landscape:\n\n| Skill | Domain | Size | Shape |\n|-------|--------|------|-------|\n| `automated-income` | Income monetizat…",
+  "last_run_summary_shown_at": null,
+  "paused": false,
+  "run_count": 6
+}

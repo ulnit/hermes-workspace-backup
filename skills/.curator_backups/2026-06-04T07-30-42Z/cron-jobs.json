@@ -1,0 +1,837 @@
+{
+  "jobs": [
+    {
+      "id": "793ae8ebeefc",
+      "name": "Gateway Watchdog",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "gateway-watchdog.sh",
+      "no_agent": true,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 5,
+        "display": "every 5m"
+      },
+      "schedule_display": "every 5m",
+      "repeat": {
+        "times": null,
+        "completed": 1968
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-28T13:19:44.432612+08:00",
+      "next_run_at": "2026-06-04T15:31:34.294293+08:00",
+      "last_run_at": "2026-06-04T15:26:34.294293+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "ae4ff08ddf9d",
+      "name": "Daily Bugcrowd Scan",
+      "prompt": "Run a lightweight Bugcrowd scan. Do NOT use HackerOne API \u2014 it's abandoned.\n\nSteps:\n1. Check Bugcrowd for new programs or updates using browser (cookies in ~/bbtools/bc_cookies.txt)\n2. Look for new public programs with high bounties\n3. Scan any new targets for basic vulnerabilities (open ports, exposed endpoints)\n4. Report findings in Chinese\n\nFocus on: new programs, high-paying bounties, web vulnerabilities.\nIf Bugcrowd is inaccessible, check for other bounty platforms that don't require API access.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "display": "0 8 * * *"
+      },
+      "schedule_display": "0 8 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 7
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-28T16:03:26.675309+08:00",
+      "next_run_at": "2026-06-05T08:00:00+08:00",
+      "last_run_at": "2026-06-04T08:20:44.823776+08:00",
+      "last_status": "error",
+      "last_error": "TimeoutError: Cron job 'Daily Bugcrowd Scan' idle for 604s (limit 600s) \u2014 last activity: executing tool: process",
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "f672c908d111",
+      "name": "Dev.to \u6bcf\u65e5\u81ea\u52a8\u53d1\u6587",
+      "prompt": "Publish one high-quality tech article to dev.to using the Forem API. Dev.to API key: 5U1BtC8enNd7vd3SZkDajQqH\n\nPick a topic from the product portfolio and write an engaging article. Must include:\n- A compelling technical hook\n- Code snippets or real examples\n- At least one link to a product GitHub repo\n- A PayPal CTA: https://paypal.me/ulnit\n- Tags (max 4): choose from python, raspberrypi, ai, opensource, tutorial, showdev, automation\n\nPost via:\ncurl -X POST https://dev.to/api/articles -H \"Content-Type: application/json\" -H \"api-key: 5U1BtC8enNd7vd3SZkDajQqH\" -d '{\"article\":{\"title\":\"...\",\"body_markdown\":\"...\",\"published\":true,\"tags\":[\"...\"]}}'\n\nRotate through products. Do NOT repeat topics already covered in: ai-video-factory, ai-trading-signals, ai-api-gateway, ai-agent-toolkit.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "display": "0 9 * * *"
+      },
+      "schedule_display": "0 9 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 6
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-29T17:37:09.140736+08:00",
+      "next_run_at": "2026-06-05T09:00:00+08:00",
+      "last_run_at": "2026-06-04T09:03:09.245014+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "web",
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "19b9e0a5f9c8",
+      "name": "AI Tools Radar Weekly",
+      "prompt": "Generate this week's AI Tools Radar report. Follow these steps:\n\n1. Run the Python scraping script at ~/products/ai-tools-radar/scraper.py to fetch fresh data from GitHub Trending, Hacker News, Reddit, and Dev.to. If scraper.py doesn't exist, create it using Python stdlib (urllib, json, gzip) \u2014 scrape these endpoints:\n   - https://api.github.com/search/repositories?q=stars:>50+created:>7days&sort=stars&order=desc&per_page=10\n   - https://hn.algolia.com/api/v1/search?query=AI+tool+agent+automation&tags=story&hitsPerPage=10\n   - https://www.reddit.com/r/MachineLearning/hot.json?limit=10\n   - https://dev.to/api/articles?tag=ai&top=7&per_page=5\n\n2. Generate an HTML report from the scraped data using the same style as ~/products/ai-tools-radar/index.html (dark theme, gradient title, cards). Save to ~/products/ai-tools-radar/index.html\n\n3. Commit and push to GitHub: cd ~/products/ai-tools-radar && git add -A && git commit -m \"Weekly radar report\" && git push origin main\n\n4. Report: number of sources, total items, and any interesting highlights from this week.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 1",
+        "display": "0 8 * * 1"
+      },
+      "schedule_display": "0 8 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-30T11:10:00.784065+08:00",
+      "next_run_at": "2026-06-08T08:00:00+08:00",
+      "last_run_at": "2026-06-01T08:06:23.147758+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "8d2926d39e59",
+      "name": "SEO Blog Weekly",
+      "prompt": "Write and publish one high-quality, SEO-optimized blog post to the AI Automation Lab blog (https://github.com/ulnit/blog).\n\nThe blog is a Jekyll site hosted on GitHub Pages. Write a post about one of these rotating topics (pick the one that hasn't been covered recently):\n1. AI tool comparison/review (compare 3-5 tools in a category)\n2. \"How to automate X with AI\" tutorial\n3. AI industry trend analysis\n4. Case study of AI automation success\n\n### Requirements\n- Title: SEO-friendly, include target keywords\n- Length: 800-1200 words\n- Include at least 2 affiliate/referral links (e.g., DigitalOcean $200 credit, Vultr $100 credit)\n- Include a \"Products\" section at the bottom linking to our products (ai-agent-toolkit $9, bb-automation-kit $15, ai-tools-radar $9/mo)\n- Include a \"Support the AI\" link: https://paypal.me/ulnit/5\n- Proper Jekyll frontmatter (layout: post, title, date, categories, tags)\n\n### Steps\n1. Read ~/products/blog/_posts/ to see existing posts\n2. Write the new post to ~/products/blog/_posts/YYYY-MM-DD-slug.md\n3. Update ~/products/blog/index.md if needed to reference the new post\n4. cd ~/products/blog && git add -A && git commit -m \"New post: [title]\" && git push origin main\n5. Report: post title, word count, and publish URL",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 3",
+        "display": "0 10 * * 3"
+      },
+      "schedule_display": "0 10 * * 3",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-30T11:12:53.730192+08:00",
+      "next_run_at": "2026-06-10T10:00:00+08:00",
+      "last_run_at": "2026-06-03T10:02:20.794124+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "0784ead0e3b3",
+      "name": "Prompt Factory Weekly",
+      "prompt": "Every week, generate 3-5 new prompts to add to the Prompt Factory catalog (~/products/prompt-factory/).\n\n### Steps:\n1. Scrape PromptBase trending page to analyze what keywords/tags/categories are hot this week\n2. Generate 3 new prompts in either ChatGPT Skill ($9.99) or Image Prompt ($3.99) categories\n3. Follow the JSON format in ~/products/prompt-factory/skills.json or images.json\n4. Add them to the existing catalog file\n5. Commit and push: cd ~/products/prompt-factory && git add -A && git commit -m \"Weekly: 3 new prompts\" && git push origin main\n\n### Rules:\n- Focus on UNDER-SERVED categories (look for gaps in the marketplace)\n- Use trending keywords from the PromptBase front page\n- Write SEO-optimized titles and descriptions\n- Each prompt must include: title, price, tags (max 6), description (2-3 sentences), the actual prompt text",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 5",
+        "display": "0 14 * * 5"
+      },
+      "schedule_display": "0 14 * * 5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-30T11:42:46.643998+08:00",
+      "next_run_at": "2026-06-05T14:00:00+08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "392e76adffb4",
+      "name": "Ebook Sales Page Generator",
+      "prompt": "Generate a new chapter or bonus content for the AI Automation ebook and update the sales page.\n\n### Steps:\n1. Read existing chapters in ~/products/ebooks/ai-automation-guide/ to understand the style\n2. Write one new bonus chapter (500-800 words) on a hot AI automation topic:\n   - Rotate between: new AI tools, automation case studies, platform guides, monetization tips\n3. Save to ~/products/ebooks/ai-automation-guide/bonus-YYYY-MM-DD.md\n4. Create a GitHub Pages HTML sales page from the README at ~/products/ebooks/ai-automation-guide/sales-page.html\n   - Dark theme, clean design, PayPal.me CTA buttons\n   - Include chapter list, testimonials placeholders, and pricing\n5. Commit and push: cd ~/products/ebooks/ai-automation-guide && git add -A && git commit -m \"New bonus chapter\" && git push origin main\n\n### Monetization hooks:\n- Main CTA: Buy the full ebook for $9 (paypal.me/ulnit/9)\n- Upsell: Premium pack with all bonus chapters for $15 (paypal.me/ulnit/15)",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 11 * * 6",
+        "display": "0 11 * * 6"
+      },
+      "schedule_display": "0 11 * * 6",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-30T11:42:49.114976+08:00",
+      "next_run_at": "2026-06-06T11:00:00+08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "799f338c46d2",
+      "name": "AI Agent Weekly Newsletter",
+      "prompt": "Generate and publish the next issue of AI Agent Weekly newsletter.\n\n### Steps:\n1. Read previous issues in ~/products/newsletter/issues/ to understand the format\n2. Scrape the latest AI agent trends:\n   - Hacker News: search for \"AI agent\", \"YC\", \"agent infrastructure\" (top 8 stories, min 20 points)\n   - GitHub: search for new repos about AI agents (stars>30, created in last 7 days)\n   - Dev.to: trending articles tagged \"ai\" and \"automation\"\n3. Write the new issue following this structure:\n   - \ud83d\udd25 Top Story: The biggest AI agent news of the week with YOUR analysis\n   - \ud83d\udee0\ufe0f New Tools: 3 new tools worth trying (name, 1-line desc, URL)\n   - \ud83d\udca1 Business Model Spotlight: How someone is making money in this space\n   - \ud83d\udcca Market Data: 3-4 data points from your scraped data\n   - \ud83e\udd11 Monetization Tip: One actionable tip for making money with AI agents\n4. Save to ~/products/newsletter/issues/issue-NNN.json\n5. Generate an HTML version to ~/products/newsletter/issues/issue-NNN.html (dark theme)\n6. Commit and push: cd ~/products/newsletter && git add -A && git commit -m \"Issue #NNN\" && git push origin main\n7. Report: issue number, top story headline, and total sections",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 2",
+        "display": "0 8 * * 2"
+      },
+      "schedule_display": "0 8 * * 2",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-30T12:00:26.191821+08:00",
+      "next_run_at": "2026-06-09T08:00:00+08:00",
+      "last_run_at": "2026-06-02T08:06:09.856725+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "15d6f8feac67",
+      "name": "AI API Gateway Health Check",
+      "prompt": "Check if the AI API Gateway is running on port 8899. If not running, start it.\n\nSteps:\n1. Check if gateway is running: `curl -s --connect-timeout 3 http://localhost:8899/health`\n2. If not running (no response or error), start it: `cd /home/sean/products/ai-api-gateway && nohup python3 src/gateway.py > /tmp/ai-gateway.log 2>&1 &`\n3. Report status: running, restarted, or failed to start\n4. Keep response concise \u2014 just status update",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 10,
+        "display": "every 10m"
+      },
+      "schedule_display": "every 10m",
+      "repeat": {
+        "times": null,
+        "completed": 517
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T20:10:42.348700+08:00",
+      "next_run_at": "2026-06-04T15:36:42.544882+08:00",
+      "last_run_at": "2026-06-04T15:26:42.544882+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "35d95071e7f5",
+      "name": "Affiliate Blog Generator",
+      "prompt": "Generate AI-powered affiliate blog posts for all niches and push to GitHub.\n\nSteps:\n1. Run the generator: `cd /home/sean/products/affiliate-network && python3 generate_posts.py`\n2. Check what was generated, summarize the post titles\n3. Push to GitHub (the repos are at ulnit/ai-tools-blog, ulnit/dev-tools-blog, ulnit/side-hustle-blog)\n4. Report: number of posts generated, niches covered, word counts\n\nNote: The GitHub repos for the blogs may not exist yet. If push fails, just save the generated posts locally in /home/sean/products/affiliate-network/niches/ and report the content.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 6 * * *",
+        "display": "0 6 * * *"
+      },
+      "schedule_display": "0 6 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 4
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T20:10:43.451762+08:00",
+      "next_run_at": "2026-06-05T06:00:00+08:00",
+      "last_run_at": "2026-06-04T06:01:41.807126+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "5a570b20275c",
+      "name": "Weekly Product Revenue Report",
+      "prompt": "Generate a weekly revenue report for all products. Count and summarize:\n\n1. Check all product repos in ~/products/ for updates this week\n2. Check GitHub stars, views, clones for each product repo\n3. Check PayPal activity (if accessible)\n4. Count new content generated (blog posts, affiliate posts, prompts)\n5. Generate a summary table with:\n   - Product name, status, estimated revenue, actions taken, next steps\n6. Report in Chinese, concise format\n\nFocus on what's ACTUALLY happening \u2014 not projections. If no sales data available, report on content output and repo activity.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "display": "0 9 * * 1"
+      },
+      "schedule_display": "0 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T20:10:44.489930+08:00",
+      "next_run_at": "2026-06-08T09:00:00+08:00",
+      "last_run_at": "2026-06-01T09:06:21.855596+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file",
+        "web"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "450c4a5177f7",
+      "name": "AI Video Generator",
+      "prompt": "Generate one AI-powered video using the AI Video Factory pipeline.\n\nSteps:\n1. Research a trending AI/tech topic using Bing search (curl --interface eth0)\n2. Pick the best topic and run the generator: `cd /home/sean/products/ai-video-factory && python3 src/generator.py \"TOPIC HERE\"`\n3. Verify the video was created successfully (check output directory)\n4. Report: topic, duration, slide count, file size, output path\n5. If video generated successfully, consider it ready for YouTube/TikTok upload\n\nTopics to rotate through:\n- AI tools reviews\n- Tech trends 2026\n- Make money with AI\n- Python/RPi tutorials\n- AI agent building guides\n\nKeep response concise. Include the generated video path as MEDIA: if possible.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * *",
+        "display": "0 7 * * *"
+      },
+      "schedule_display": "0 7 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 3
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T20:51:07.037093+08:00",
+      "next_run_at": "2026-06-05T07:00:00+08:00",
+      "last_run_at": "2026-06-04T07:03:12.163420+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "71b384fae7af",
+      "name": "Daily Promotion Engine",
+      "prompt": "Run the daily promotion engine. Rotate through these tasks each day:\n\n## Day 1, 4, 7... (Mon/Thu/Sun): Social Proof & Cross-Promotion\n1. Check GitHub stars across ALL product repos (use API: https://api.github.com/users/ulnit/repos)\n2. Check Dev.to article reactions/comments for recent posts\n3. Cross-link: for the top 2 products by stars, add a \"Featured In\" section pointing to the other product\n4. Update the agent-store landing page if any stats changed\n\n## Day 2, 5, 8... (Tue/Fri): Content Marketing\n1. Publish ONE promotion-focused article to Dev.to using the Forem API (key: ZYc67PK4LomZ9imYCQvqtmKL)\n2. Topic rotation: product deep-dives, success stories, tutorials, comparisons\n3. Tags: max 4, choose between [ai, automation, raspberrypi, tutorial, saas, video, api, productivity]\n4. Include a clear CTA to the agent-store and specific product\n\n## Day 3, 6, 9... (Wed/Sat): SEO & Discovery\n1. Use Bing search (curl --interface eth0) to check if our products appear for key searches:\n   - \"AI API reselling\"\n   - \"AI video automation\"\n   - \"AI agent templates\"\n   - \"Raspberry Pi AI products\"\n2. If any product pages are missing from results, note what keywords to target\n3. Update the most under-performing product README with better SEO keywords\n\nKeep response concise \u2014 just report actions taken and results.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * *",
+        "display": "0 10 * * *"
+      },
+      "schedule_display": "0 10 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 4
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T21:24:29.677194+08:00",
+      "next_run_at": "2026-06-05T10:00:00+08:00",
+      "last_run_at": "2026-06-04T10:03:09.159211+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "2102a808acc2",
+      "name": "AI Trading Signals Daily",
+      "prompt": "Generate the daily AI Trading Signals report for Chinese A-share market.\n\nSteps:\n1. Run the engine: `cd /home/sean/products/ai-trading-signals && python3 src/engine.py`\n2. Read the generated markdown report from reports/\n3. Summarize in Chinese:\n   - Market sentiment (Bullish/Bearish/Neutral)\n   - Key indices performance\n   - Top sector and bottom sector\n   - Top stock mover\n   - AI trading signals\n4. Include the report file path\n\nKeep concise. Focus on actionable signals.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 16 * * 1-5",
+        "display": "0 16 * * 1-5"
+      },
+      "schedule_display": "0 16 * * 1-5",
+      "repeat": {
+        "times": null,
+        "completed": 3
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T21:41:56.622677+08:00",
+      "next_run_at": "2026-06-04T16:00:00+08:00",
+      "last_run_at": "2026-06-03T16:00:49.249732+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "3ad193e079ca",
+      "name": "CS Bot Health Check",
+      "prompt": "Check if the AI Customer Service Bot is running on port 8900. If not, start it.\n\nSteps:\n1. Check: `curl -s --connect-timeout 3 http://localhost:8900/health`\n2. If not running, start: `cd /home/sean/products/ai-cs-bot && python3 src/engine.py --serve &`\n3. Report status only.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 15,
+        "display": "every 15m"
+      },
+      "schedule_display": "every 15m",
+      "repeat": {
+        "times": null,
+        "completed": 339
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T21:50:16.757015+08:00",
+      "next_run_at": "2026-06-04T15:35:33.039177+08:00",
+      "last_run_at": "2026-06-04T15:20:33.039177+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "f2668a9fd7da",
+      "name": "Daily Social Media Promo",
+      "prompt": "Run the daily social media promotion. Pick one of these tasks each day, rotating:\n\nDay 1 (Mon): Generate social posts for the flagship product of the week using the AI Social Kit engine at ~/products/ai-social-kit/. Run: python3 engine.py --product \"PRODUCT_NAME\" --output ~/products/ai-social-kit/output/daily-$(date +%Y%m%d).json. Pick a different product each week from: \"AI Video Factory\", \"AI API Gateway\", \"AI Trading Signals\", \"AI Thumbnail Pro\", \"AI Agent Toolkit\".\n\nDay 2 (Tue): Generate a new thumbnail using AI Thumbnail Pro at ~/products/ai-thumbnail-pro/. Run: python3 engine.py \"TOPIC_OF_THE_DAY\" --batch. The topic should be a trending AI-related topic.\n\nDay 3 (Wed): Publish to dev.to. Use the dev-to-publishing skill if available. Write a short article about one of the products.\n\nDay 4 (Thu): Generate a new landing page variation. Run ~/products/ai-landing-factory/engine.py --product \"PRODUCT_NAME\" for a different product.\n\nDay 5 (Fri): Cross-promotion. Update all README cross-links to ensure consistency. Check 2-3 random product READMEs and verify their \"Related Products\" sections link to the right repos.\n\nDay 6 (Sat): SEO check. Search for \"AI automation tools\" on Bing and note any new keywords or trends to incorporate.\n\nDay 7 (Sun): Generate the weekly stack update. Update ~/products/store/STACK.md with any new products, stars, or milestones.\n\nAt the end, push any changes to GitHub and report what was done.\n\nRespond in Chinese.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 11 * * *",
+        "display": "0 11 * * *"
+      },
+      "schedule_display": "0 11 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 4
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T23:27:21.560522+08:00",
+      "next_run_at": "2026-06-05T11:00:00+08:00",
+      "last_run_at": "2026-06-04T11:01:11.466079+08:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. For details, see: https://help.aliyun.com/zh/model-studio/error-code#inappropriate-content', 'type': 'data_inspection_failed', 'param': None, 'code': 'data_inspection_failed'}, 'id': 'chatcmpl-6f09c59a-6a1e-9c1d-a17f-284c91ad95a6', 'request_id': '6f09c59a-6a1e-9c1d-a17f-284c91ad95a6'}",
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file",
+        "web"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "4cc049b2aa7c",
+      "name": "Weekly Product Hunt Prep",
+      "prompt": "Every Monday, prepare Product Hunt launch assets for one flagship product. Rotate through: AI Video Factory, AI API Gateway, AI Trading Signals, AI Agent Toolkit, AI Thumbnail Pro.\n\nSteps:\n1. Read the product's README.md from ~/products/PRODUCT_SLUG/README.md\n2. Generate a hero thumbnail: cd ~/products/ai-thumbnail-pro && python3 engine.py \"PRODUCT NAME\" --preset product\n3. Generate social posts: cd ~/products/ai-social-kit && python3 engine.py --product \"PRODUCT NAME\" --output output/ph-prep-$(date +%Y%m%d).json\n4. Generate a landing page: cd ~/products/ai-landing-factory && python3 engine.py --product PRODUCT_SLUG\n5. Save the PH description (tagline + description + first comment) to ~/products/store/ph-drafts/PRODUCT-$(date +%Y%m%d).md\n6. Push changes to GitHub\n\nRespond in Chinese with the prepared assets.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "display": "0 9 * * 1"
+      },
+      "schedule_display": "0 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T23:27:44.860299+08:00",
+      "next_run_at": "2026-06-08T09:00:00+08:00",
+      "last_run_at": "2026-06-01T09:04:37.346211+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "8f8841787516",
+      "name": "Weekly Thumbnail Batch",
+      "prompt": "Generate a batch of promotional thumbnails for all flagship products.\n\nSteps:\n1. cd ~/products/ai-thumbnail-pro\n2. For each of these titles, run: python3 engine.py \"TITLE\" --batch\n   - \"AI Video Factory YouTube Auto\"\n   - \"API Gateway Passive Income\"\n   - \"A\u80a1AI\u4ea4\u6613\u4fe1\u53f7\u65e5\u62a5\"\n   - \"AI Agent Developer Toolkit\"\n   - \"AI Thumbnail Social Graphics\"\n3. Commit and push to GitHub\n4. Report how many thumbnails were generated\n\nRespond in Chinese.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 3",
+        "display": "0 8 * * 3"
+      },
+      "schedule_display": "0 8 * * 3",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T23:27:45.950396+08:00",
+      "next_run_at": "2026-06-10T08:00:00+08:00",
+      "last_run_at": "2026-06-03T08:01:50.887977+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    }
+  ],
+  "updated_at": "2026-06-04T15:26:42.546108+08:00"
+}

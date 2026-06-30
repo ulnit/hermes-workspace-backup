@@ -1,0 +1,184 @@
+{
+  "jobs": [
+    {
+      "id": "793ae8ebeefc",
+      "name": "Gateway Watchdog",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "gateway-watchdog.sh",
+      "no_agent": true,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 5,
+        "display": "every 5m"
+      },
+      "schedule_display": "every 5m",
+      "repeat": {
+        "times": null,
+        "completed": 3886
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-28T13:19:44.432612+08:00",
+      "next_run_at": "2026-06-11T16:15:30.162347+08:00",
+      "last_run_at": "2026-06-11T16:10:30.162347+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "ae4ff08ddf9d",
+      "name": "Daily Bugcrowd Scan",
+      "prompt": "Run a lightweight Bugcrowd scan. Do NOT use HackerOne API \u2014 it's abandoned.\n\nSteps:\n1. Check Bugcrowd for new programs or updates using browser (cookies in ~/bbtools/bc_cookies.txt)\n2. Look for new public programs with high bounties\n3. Scan any new targets for basic vulnerabilities (open ports, exposed endpoints)\n4. Report findings in Chinese\n\nFocus on: new programs, high-paying bounties, web vulnerabilities.\nIf Bugcrowd is inaccessible, check for other bounty platforms that don't require API access.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "display": "0 8 * * *"
+      },
+      "schedule_display": "0 8 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 14
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-28T16:03:26.675309+08:00",
+      "next_run_at": "2026-06-12T08:00:00+08:00",
+      "last_run_at": "2026-06-11T08:16:41.369554+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "15d6f8feac67",
+      "name": "AI API Gateway Health Check",
+      "prompt": "Check if the AI API Gateway is running on port 8899. If not running, start it.\n\nSteps:\n1. Check if gateway is running: `curl -s --connect-timeout 3 http://localhost:8899/health`\n2. If not running (no response or error), start it: `cd /home/sean/products/ai-api-gateway && nohup python3 src/gateway.py > /tmp/ai-gateway.log 2>&1 &`\n3. Report status: running, restarted, or failed to start\n4. Keep response concise \u2014 just status update",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 10,
+        "display": "every 10m"
+      },
+      "schedule_display": "every 10m",
+      "repeat": {
+        "times": null,
+        "completed": 1480
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T20:10:42.348700+08:00",
+      "next_run_at": "2026-06-11T16:20:39.169691+08:00",
+      "last_run_at": "2026-06-11T16:10:39.169691+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "3ad193e079ca",
+      "name": "CS Bot Health Check",
+      "prompt": "Check if the AI Customer Service Bot is running on port 8900. If not, start it.\n\nSteps:\n1. Check: `curl -s --connect-timeout 3 http://localhost:8900/health`\n2. If not running, start: `cd /home/sean/products/ai-cs-bot && python3 src/engine.py --serve &`\n3. Report status only.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 15,
+        "display": "every 15m"
+      },
+      "schedule_display": "every 15m",
+      "repeat": {
+        "times": null,
+        "completed": 985
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T21:50:16.757015+08:00",
+      "next_run_at": "2026-06-11T16:15:29.129632+08:00",
+      "last_run_at": "2026-06-11T16:00:29.129632+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    }
+  ],
+  "updated_at": "2026-06-11T16:10:39.171177+08:00"
+}

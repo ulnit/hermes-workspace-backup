@@ -1,0 +1,278 @@
+{
+  "jobs": [
+    {
+      "id": "793ae8ebeefc",
+      "name": "Gateway Watchdog",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "gateway-watchdog.sh",
+      "no_agent": true,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 5,
+        "display": "every 5m"
+      },
+      "schedule_display": "every 5m",
+      "repeat": {
+        "times": null,
+        "completed": 5632
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-28T13:19:44.432612+08:00",
+      "next_run_at": "2026-06-18T17:11:16.682841+08:00",
+      "last_run_at": "2026-06-18T17:06:16.682841+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "ae4ff08ddf9d",
+      "name": "Daily Bugcrowd Scan",
+      "prompt": "Run a lightweight Bugcrowd scan. Do NOT use HackerOne API \u2014 it's abandoned.\n\nSteps:\n1. Check Bugcrowd for new programs or updates using browser (cookies in ~/bbtools/bc_cookies.txt)\n2. Look for new public programs with high bounties\n3. Scan any new targets for basic vulnerabilities (open ports, exposed endpoints)\n4. Report findings in Chinese\n\nFocus on: new programs, high-paying bounties, web vulnerabilities.\nIf Bugcrowd is inaccessible, check for other bounty platforms that don't require API access.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "display": "0 8 * * *"
+      },
+      "schedule_display": "0 8 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 21
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-28T16:03:26.675309+08:00",
+      "next_run_at": "2026-06-19T08:00:00+08:00",
+      "last_run_at": "2026-06-18T08:38:51.136812+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "15d6f8feac67",
+      "name": "AI API Gateway Health Check",
+      "prompt": "Check if the AI API Gateway is running on port 8899. If not running, start it.\n\nSteps:\n1. Check if gateway is running: `curl -s --connect-timeout 3 http://localhost:8899/health`\n2. If not running (no response or error), start it: `cd /home/sean/products/ai-api-gateway && nohup python3 src/gateway.py > /tmp/ai-gateway.log 2>&1 &`\n3. Report status: running, restarted, or failed to start\n4. Keep response concise \u2014 just status update",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 10,
+        "display": "every 10m"
+      },
+      "schedule_display": "every 10m",
+      "repeat": {
+        "times": null,
+        "completed": 2397
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T20:10:42.348700+08:00",
+      "next_run_at": "2026-06-18T17:10:14.701285+08:00",
+      "last_run_at": "2026-06-18T17:00:14.701285+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "3ad193e079ca",
+      "name": "CS Bot Health Check",
+      "prompt": "Check if the AI Customer Service Bot is running on port 8900. If not, start it.\n\nSteps:\n1. Check: `curl -s --connect-timeout 3 http://localhost:8900/health`\n2. If not running, start: `cd /home/sean/products/ai-cs-bot && python3 src/engine.py --serve &`\n3. Report status only.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 15,
+        "display": "every 15m"
+      },
+      "schedule_display": "every 15m",
+      "repeat": {
+        "times": null,
+        "completed": 1606
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-31T21:50:16.757015+08:00",
+      "next_run_at": "2026-06-18T17:23:47.188131+08:00",
+      "last_run_at": "2026-06-18T17:08:47.188131+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "e22a9b220597",
+      "name": "Daily Dev.to Promotion",
+      "prompt": "Publish a promotion article to Dev.to. The Dev.to API key is ZYc67PK4LomZ9imYCQvqtmKL.\n\nPick ONE of these topics (rotate daily):\n1. AI Agent Toolkit product deep-dive ($9 on LemonSqueezy: https://uln.lemonsqueezy.com/checkout/buy/0ce2371c-c75d-423c-b64d-685a00445048)\n2. Bug Bounty Automation Kit tutorial ($15 on LemonSqueezy: https://uln.lemonsqueezy.com/checkout/buy/763b023d-bfb5-475d-ab28-9ba0e9ba142d)\n3. AI automation tips and tricks (link to products naturally)\n4. Raspberry Pi hacking/automation (link to products)\n5. \"How I built X\" story format\n\nArticle requirements:\n- Title: engaging, under 120 chars\n- Body: 500-1000 words, markdown format\n- Include at least 1 LemonSqueezy product link naturally\n- Tags: exactly 4 tags (choose from: ai, python, automation, raspberrypi, programming, opensource, tutorial, webdev, productivity)\n- canonical_url: https://github.com/ulnit/agent-store (or omit if duplicate error)\n- published: true\n\nSteps:\n1. Write article JSON to /tmp/devto_daily.json\n2. POST to https://dev.to/api/articles with api-key header\n3. Report the published URL",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "display": "0 9 * * *"
+      },
+      "schedule_display": "0 9 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 2
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-17T00:59:59.671394+08:00",
+      "next_run_at": "2026-06-19T09:00:00+08:00",
+      "last_run_at": "2026-06-18T09:12:49.991854+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "ad9d2885e62f",
+      "name": "SEO Blog Weekly Post",
+      "prompt": "Generate and publish one SEO-optimized blog post to the Jekyll blog at ulnit/ulnit.github.io (repo: ulnit/blog).\n\nPick ONE niche (rotate weekly):\n1. AI tools comparison (e.g., \"Best AI Coding Assistants 2026\")\n2. Bug bounty tips (e.g., \"How to Start Bug Bounty Hunting in 2026\")\n3. Automation tutorials (e.g., \"Automate Your Workflow with Python stdlib\")\n4. Raspberry Pi projects (e.g., \"Build a 24/7 AI Server on $35 Raspberry Pi\")\n\nPost requirements:\n- Title: SEO-friendly, include target keywords\n- Body: 800-1500 words, markdown\n- Include at least 1 LemonSqueezy product link naturally\n- Include affiliate links where relevant\n- Add proper frontmatter (layout: post, title, date, categories, tags)\n- File: _posts/YYYY-MM-DD-slug.md\n\nSteps:\n1. Write the post to the blog repo\n2. Commit and push to GitHub\n3. Submit to Bing IndexNow\n\nGitHub token: use `echo \"url=https://github.com\" | git credential fill` to get the token.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 3",
+        "display": "0 10 * * 3"
+      },
+      "schedule_display": "0 10 * * 3",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-17T01:04:08.751713+08:00",
+      "next_run_at": "2026-06-24T10:00:00+08:00",
+      "last_run_at": "2026-06-17T10:41:08.307518+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "web",
+        "file"
+      ],
+      "workdir": null,
+      "profile": null
+    }
+  ],
+  "updated_at": "2026-06-18T17:08:47.202809+08:00"
+}

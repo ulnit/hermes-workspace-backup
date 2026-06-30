@@ -1,0 +1,48 @@
+{
+  "jobs": [
+    {
+      "id": "793ae8ebeefc",
+      "name": "Gateway Watchdog",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "gateway-watchdog.sh",
+      "no_agent": true,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 5,
+        "display": "every 5m"
+      },
+      "schedule_display": "every 5m",
+      "repeat": {
+        "times": null,
+        "completed": 16
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-28T13:19:44.432612+08:00",
+      "next_run_at": "2026-05-28T14:52:15.103529+08:00",
+      "last_run_at": "2026-05-28T14:47:15.103529+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "qqbot",
+        "chat_id": "BFFBD6328C184295D021CA40218A82B5",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "profile": null
+    }
+  ],
+  "updated_at": "2026-05-28T14:47:15.104402+08:00"
+}

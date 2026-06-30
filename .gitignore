@@ -1,0 +1,33 @@
+# Large binary files
+*.db
+*.db-shm
+*.db-wal
+*.db.init.lock
+state.db*
+models_dev_cache.json
+ollama_cloud_models_cache.json
+provider_models_cache.json
+
+# Sensitive
+.env
+auth.json
+auth.lock
+lemonsqueezy_api_key.txt
+gateway.lock
+gateway.pid
+gateway_state.json
+channel_directory.json
+processes.json
+promotion_state.json
+
+# Cache
+__pycache__/
+*.pyc
+image_cache/
+audio_cache/
+cache/
+logs/
+
+# Node
+node_modules/
+node/

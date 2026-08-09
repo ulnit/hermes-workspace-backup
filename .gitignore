@@ -31,3 +31,5 @@ logs/
 # Node
 node_modules/
 node/
+
+dashscope_api_key.txt
